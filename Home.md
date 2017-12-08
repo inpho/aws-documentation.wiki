@@ -12,7 +12,7 @@ Welcome to the aws-documentation wiki!
 
 *Python Environment:* Miniconda 2
 
-*Additional `yum` packages:* `tmux nginx redhat-lsb-core`
+*Additional `yum` packages:* `tmux nginx redhat-lsb-core php`
 
 *Additional `conda` packages (for user `inphosite`):* `gunicorn mysql-python docutils sphinx nltk`
 
@@ -192,9 +192,18 @@ server {
 ```
 
 
-### DLV/Answer Set Program
+### DLV Prolog
 
+First download DLV, which is free for academic and non-commercial educational use: http://www.dlvsystem.com/dlv/
 
+Make sure it is installed into the path. Easiest way is to just drop it in `/usr/bin/` since it's a totally self-contained binary.
+
+```
+cd /tmp
+wget http://www.dlvsystem.com/files/dlv.x86-64-linux-elf-static.bin
+sudo mv dlv.x86-64-linux-elf-static.bin /usr/bin/dlv
+sudo chmod 755 /usr/bin/dlv
+```
 
 ## hypershelf
 *User:* `hypershelf`
