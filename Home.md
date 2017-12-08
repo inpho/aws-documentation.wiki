@@ -51,7 +51,11 @@ I uploaded database from my own machine using a database connetion:
 `mysql -h inpho.c1qnbhebkxsc.us-east-2.rds.amazonaws.com -P 3306 -u inpho -p seponto < /var/inpho/backup/sql/20171207.sql`
 
 ### Web server
-The web server for inphosite is gunicorn + nginx. Gunicorn is a WSGI-compliant, Python-based server optimized for high throughput. nginx is an alternative to Apache which was optimized to maximize the number of concurrent connections through an event loop. It also has simpler path routing for static resources on shared hosts with dynamic resources. The memory model is superior as it does not embed the WSGI process in the worker processes.
+The web server for inphosite is **gunicorn + nginx**.
+
+**Gunicorn** is a WSGI-compliant, Python-based server optimized for high throughput. **nginx** is an alternative to Apache which was optimized to maximize the number of concurrent connections through an event loop. It also has simpler path routing for static resources on shared hosts with dynamic resources. The memory model is superior as it does not embed the WSGI process in the worker processes. 
+
+See also: [Apache vs. nginx: Practical Considerations (Digital Ocean)](https://www.digitalocean.com/community/tutorials/apache-vs-nginx-practical-considerations)
 
 #### Gunicorn
 Sample configuration:
@@ -228,7 +232,6 @@ python $TOINPHO $BACKUPPATH/$DATE.stratifiedtest.txt 1>> $LOGPATH 2>> $LOGPATH
 ```
 *TODO:* Port votingfilter to python:
 `perl -w votingfilter3.pl DLVexpertlevels.txt votingout.txt 1>> $LOGPATH 2>> $LOGPATH`
-
 
 ## hypershelf
 *User:* `hypershelf`
