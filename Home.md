@@ -213,6 +213,7 @@ sudo chmod 755 /usr/bin/dlv
 ```
 cd /var/inpho/
 git clone https://github.com/inpho/answer-set.git
+mkdir -p /var/inpho/backup/asp/
 ```
 
 #### Cronjob
