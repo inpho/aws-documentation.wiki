@@ -214,7 +214,7 @@ git clone https://github.com/inpho/answer-set.git
 #### Cronjob
 
 Edit `/var/inpho/bin/aspcron.sh`:
-```
+```bash
 #!/bin/sh
 DATE=$(date +\%Y\%m\%d)
 LOGPATH=/var/inpho/log/asp/$DATE.asp.log
