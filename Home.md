@@ -12,7 +12,7 @@ Welcome to the aws-documentation wiki!
 
 *Python Environment:* Miniconda 2
 
-*Additional `yum` packages:* `tmux nginx redhat-lsb-core php`
+*Additional `yum` packages:* `tmux nginx redhat-lsb-core`
 
 *Additional `conda` packages (for user `inphosite`):* `gunicorn mysql-python docutils sphinx nltk`
 
@@ -204,6 +204,31 @@ wget http://www.dlvsystem.com/files/dlv.x86-64-linux-elf-static.bin
 sudo mv dlv.x86-64-linux-elf-static.bin /usr/bin/dlv
 sudo chmod 755 /usr/bin/dlv
 ```
+
+#### Answer set program:
+```
+cd /var/inpho/
+git clone https://github.com/inpho/answer-set.git
+```
+
+#### Cronjob
+
+Edit `/var/inpho/bin/aspcron.sh`:
+```
+#!/bin/sh
+DATE=$(date +\%Y\%m\%d)
+LOGPATH=/var/inpho/log/asp/$DATE.asp.log
+BACKUPPATH=/var/inpho/backup/asp
+DLVPROGRAM=/var/inpho/answer-set/program.txt
+TOINPHO=/var/inpho/answer-set/toinpho.py
+
+python -m inpho.dlv 1> $BACKUPPATH/$DATE.expertlevels.txt 2>> $LOGPATH
+dlv -stats -pfilter=ins,link $BACKUPPATH/$DATE.expertlevels.txt $DLVPROGRAM 1> $BACKUPPATH/$DATE.stratifiedtest.txt 2>> $LOGPATH
+python $TOINPHO $BACKUPPATH/$DATE.stratifiedtest.txt 1>> $LOGPATH 2>> $LOGPATH
+```
+*TODO:* Port votingfilter to python:
+`perl -w votingfilter3.pl DLVexpertlevels.txt votingout.txt 1>> $LOGPATH 2>> $LOGPATH`
+
 
 ## hypershelf
 *User:* `hypershelf`
