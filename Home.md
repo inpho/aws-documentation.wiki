@@ -28,7 +28,7 @@ cd /tmp
 wget https://repo.continuum.io/miniconda/Miniconda2-4.3.30-Linux-x86_64.sh
 bash Miniconda2-4.3.30-Linux-x86_64.sh
 conda install mysql-python sphinx docutils sphinx nltk
-python -m nltk.downloader all # TODO: get minimal spanning set of nltk packages, use global NLTK_DATA directory.
+python -m nltk.downloader punkt # TODO: use global NLTK_DATA directory.
 
 cd /var/inpho
 git clone https://github.com/inpho/inpho.git
