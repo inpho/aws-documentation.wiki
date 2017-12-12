@@ -3,7 +3,7 @@ Data mining currently runs on a separate `ec2` instance, accessible only from th
 # Configuring server
 
 ```
-sudo yum install git
+sudo yum install git make gcc-c++
 sudo useradd inphosite
 sudo groupadd inpho
 sudo usermod -G inpho inphosite
@@ -27,6 +27,9 @@ cd inpho
 python setup.py develop
 
 scp inphoproject.org:/var/inpho/inpho.ini /var/inpho/
+
+mkdir /var/inpho/data
+scp inphoproject.org:/var/inpho/data/.apriori_config /var/inpho/data/
 ```
 
 ## Mount the SEP
