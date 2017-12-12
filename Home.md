@@ -195,6 +195,16 @@ server {
 }
 ```
 
+#### Startup tasks
+The equivalent of `update-rc.d` on Amazon Linux is `chkconfig`.
+```
+chkconfig --add nginx
+chkconfig nginx on
+
+chkconfig --add inphosite
+chkconfig inphosite on
+````
+
 
 ### DLV Prolog
 
