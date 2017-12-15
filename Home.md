@@ -50,6 +50,11 @@ I uploaded database from my own machine using a database connetion:
 
 `mysql -h inpho.c1qnbhebkxsc.us-east-2.rds.amazonaws.com -P 3306 -u inpho -p seponto < /var/inpho/backup/sql/20171207.sql`
 
+### SSL on AWS
+
+Added HTTPS security group to ec2 console
+
+
 ### Web server
 The web server for inphosite is **gunicorn + nginx**.
 
