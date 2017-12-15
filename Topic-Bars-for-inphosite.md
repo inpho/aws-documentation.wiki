@@ -1,0 +1,28 @@
+Topic bars are configured as a server socket on the same EC2 instance as `inphosite`. This socket is then bound to the `/topics/sep/` location on nginx.
+
+# User configuration
+```
+sudo useradd topics
+sudo usermod -g inpho topics
+```
+
+# Installing topic explorer
+```
+cd /tmp
+wget https://repo.continuum.io/miniconda/Miniconda2-4.3.30-Linux-x86_64.sh
+bash /tmp/Miniconda2-4.3.30-Linux-x86_64.sh -b
+echo 'export PATH="/home/$USER/miniconda2/bin/:$PATH"' >> ~/.bashrc
+. ~/.bashrc
+
+conda install pip numpy scipy scikit-learn nltk unidecode matplotlib cython pyyaml networkx wget decorator chardet pandas
+pip install topicexplorer
+
+```
+*TODO:* update `conda install` to use an `environment.yml` file
+
+# Enabling Swap
+```
+sudo /sbin/swapon /var/swap.1
+```
+
+https://stackoverflow.com/a/20890162
