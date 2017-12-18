@@ -50,5 +50,5 @@ args = parser.parse_args(['fall2016.ini', '--no-browser'])
 app = topicexplorer.server.create_app(args)
 ```
 
-Test server with: `gunicorn -k gevent -w 3 sep_topics:app`
+Test server with: `gunicorn -k gevent -w 3 --bind 0.0.0.0:8000 sep_topics:app`
 
