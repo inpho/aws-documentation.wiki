@@ -1,11 +1,22 @@
 Topic bars are configured as a server socket on the same EC2 instance as `inphosite`. This socket is then bound to the `/topics/sep/` location on nginx.
 
 # User configuration
+Add to instance start-up script
 ```
-sudo useradd topics
-sudo usermod -g inpho topics
+#!/bin/bash
+useradd inpho
+useradd sep
+useradd topics
+usermod -g inpho topics
+usermod -g inpho sep
 
-sudo yum install tmux gcc gcc-c++ make
+yum install tmux gcc gcc-c++ make
+
+mkdir /var/sep
+chown sep:inpho /var/sep
+
+echo "fs-2c877655.efs.us-east-2.amazonaws.com:/    /var/sep    nfs4 
+   nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 0 0" >> /etc/fstab
 ```
 
 # Installing topic explorer
