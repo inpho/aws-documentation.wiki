@@ -31,3 +31,24 @@ sudo chmod 600 /var/swap.1
 ```
 
 https://stackoverflow.com/a/20890162
+
+# Configuring gunicorn
+```
+pip install gunicorn gevent czipfile
+```
+
+Create a file `sep_topics.py`:
+```
+from argparse import ArgumentParser
+
+import topicexplorer.server
+
+parser = ArgumentParser()
+topicexplorer.server.populate_parser(parser)
+
+args = parser.parse_args(['fall2016.ini', '--no-browser'])
+app = topicexplorer.server.create_app(args)
+```
+
+Test server with: `gunicorn -k gevent -w 3 sep_topics:app`
+
