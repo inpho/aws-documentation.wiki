@@ -4,6 +4,8 @@ Topic bars are configured as a server socket on the same EC2 instance as `inphos
 ```
 sudo useradd topics
 sudo usermod -g inpho topics
+
+sudo yum install tmux gcc gcc-c++ make
 ```
 
 # Installing topic explorer
