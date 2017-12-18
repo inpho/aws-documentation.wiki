@@ -10,8 +10,8 @@ useradd topics
 usermod -g inpho topics
 usermod -g inpho sep
 
-yum install gcc gcc-c++ make redhat-lsb-core
-yum install tmux htop
+yum install -y gcc gcc-c++ make redhat-lsb-core
+yum install -y tmux htop
 
 mkdir /var/sep
 chown sep:inpho /var/sep
