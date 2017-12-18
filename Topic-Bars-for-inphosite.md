@@ -140,3 +140,9 @@ Then run `sudo service topics start`.
 Check the status with `sudo service topics status
 
 Stop with `sudo service topics stop`
+
+# Startup Tasks
+```
+chkconfig --add inphosite
+chkconfig inphosite on
+```
