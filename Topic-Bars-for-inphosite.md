@@ -88,13 +88,13 @@ First, create /etc/init.d/topics:
 #
 APPNAME=topics
 USER=topics
-PATH=/bin:/usr/bin:/sbin:/usr/sbin:/home/inphosite/miniconda2/bin
+PATH=/bin:/usr/bin:/sbin:/usr/sbin:/home/topics/miniconda2/bin
 CHROOT=/home/topics/topics
 DAEMON=gunicorn
 BIND=0.0.0.0:8000
 PIDFILE=/var/run/gunicorn.pid
 LOGFILE=/var/log/$DAEMON.log
-WORKERS=2
+WORKERS=3
 
 
 . /lib/lsb/init-functions
@@ -110,7 +110,7 @@ case "$1" in
   start)
         #log_daemon_msg "Starting deferred execution scheduler" "$APPNAME"
         cd $CHROOT
-        $DAEMON --daemon --bind=$BIND --pid=$PIDFILE --workers=$WORKERS --user=$USER --log-file=$LOGFILE --chdir $CHROOT sep_topics:app
+        $DAEMON --daemon --bind=$BIND --pid=$PIDFILE --workers=$WORKERS --user=$USER --log-file=$LOGFILE --chdir $CHROOT -k gevent sep_topics:app
         #log_end_msg $?
     ;;
   stop)
