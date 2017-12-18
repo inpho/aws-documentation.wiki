@@ -16,6 +16,10 @@ yum install -y tmux htop
 mkdir /var/sep
 chown sep:inpho /var/sep
 
+mkdir /var/inpho
+chown inpho:inpho /var/inpho
+chmod 775 /var/inpho
+
 echo "fs-2c877655.efs.us-east-2.amazonaws.com:/\t/var/sep\tnfs4\tnfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 0 0" >> /etc/fstab
 
 mount -a
