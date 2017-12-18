@@ -14,7 +14,7 @@ bash /tmp/Miniconda2-4.3.30-Linux-x86_64.sh -b
 echo 'export PATH="/home/$USER/miniconda2/bin/:$PATH"' >> ~/.bashrc
 . ~/.bashrc
 
-conda install pip numpy scipy scikit-learn nltk unidecode matplotlib cython pyyaml networkx wget decorator chardet pandas
+conda install -y pip numpy scipy scikit-learn nltk unidecode matplotlib cython pyyaml networkx wget decorator chardet pandas
 pip install topicexplorer
 
 ```
