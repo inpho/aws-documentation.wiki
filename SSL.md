@@ -140,3 +140,15 @@ https://coderwall.com/p/e7gzbq/https-with-certbot-for-nginx-on-amazon-linux
 
 
 # Configure auto-renewal
+```
+sudo su
+crontab -e
+```
+
+crontab for root should be:
+```
+# min hr  day     mon dow
+27   0,12  *       *   *   /var/inpho/bin/certbot-auto renew
+```
+
+Arbitrary time selected, twice a day as recommened.
