@@ -13,7 +13,8 @@ Follow [these instructions](https://certbot.eff.org/docs/install.html#certbot-au
 
 # Running `certbot-auto` on Amazon Linux
 ```
-certbot-auto certonly --standalone -d example.com --debug
+certbot-auto certonly --standalone -d inphoproject.org --debug
+certbot-auto certonly --standalone -d www.inphoproject.org --debug
 ```
 
 The e-mail is aws@inphoproject.org.
