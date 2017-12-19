@@ -151,4 +151,4 @@ crontab for root should be:
 27   0,12  *       *   *   /var/inpho/bin/certbot-auto renew
 ```
 
-Arbitrary time selected, twice a day as recommened.
+Arbitrary time selected, twice a day as reccommened.
