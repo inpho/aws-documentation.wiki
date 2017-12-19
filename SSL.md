@@ -8,7 +8,7 @@ wget https://dl.eff.org/certbot-auto
 chmod a+x certbot-auto
 ```
 
-# Verifying certbot
+## Verifying certbot
 Follow [these instructions](https://certbot.eff.org/docs/install.html#certbot-auto) to verify keys.
 
 # Running `certbot-auto` on Amazon Linux
@@ -88,6 +88,8 @@ server {
     ssl_certificate "/etc/letsencrypt/live/inphoproject.org/fullchain.pem";
     ssl_certificate_key "/etc/letsencrypt/live/inphoproject.org/privkey.pem";
 
+    include /etc/nginx/includes/default-ssl-prefs;
+
     return 301 https://www.inphoproject.org$request_uri;
 }
 
@@ -99,7 +101,25 @@ server {
     ssl_certificate "/etc/letsencrypt/live/www.inphoproject.org/fullchain.pem";
     ssl_certificate_key "/etc/letsencrypt/live/www.inphoproject.org/privkey.pem";
 
-    include /etc/nginx/includes/inphosite-all;
+    include /etc/nginx/includes/default-ssl-prefs;
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    
+    location /topics/sep/ {
+        access_log off; 
+        log_not_found off;
+        include proxy_params;
+        proxy_pass http://topics/;
+    }
+    
+    root /var/inpho/www;
+    location / {
+        try_files $uri @proxy;
+    }
+    location @proxy {
+        include proxy_params;
+        proxy_pass http://unix:/var/inpho/inphosite.sock;
+    }
 }
 ```
 
@@ -108,7 +128,7 @@ Create an `includes` directory:
 sudo mkdir -p /etc/nginx/includes
 ```
 
-Add a shared config for ssl settings and location info (`/etc/nginx/includes/inphosite-all):
+Add a shared config for ssl settings (`/etc/nginx/includes/default-ssl-prefs):
 ```
 ssl_dhparam "/etc/pki/nginx/dhparams.pem";
 
@@ -117,20 +137,6 @@ ssl_session_timeout  10m;
 ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
 ssl_ciphers HIGH:SEED:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!RSAPSK:!aDH:!aECDH:!EDH-DSS-DES-CBC3-SHA:!KRB5-DES-CBC3-SHA:!SRP;
 ssl_prefer_server_ciphers on;
-
-location = /favicon.ico { access_log off; log_not_found off; }
-
-location /topics/sep/ {
-    access_log off; 
-    log_not_found off;
-    include proxy_params;
-    proxy_pass http://topics/;
-}
-
-location / {
-    include proxy_params;
-    proxy_pass http://unix:/var/inpho/inphosite.sock;
-}
 ```
 
 
