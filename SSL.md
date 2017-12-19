@@ -80,15 +80,15 @@ server {
     return 301 https://$host$request_uri;
 }
 
-# SSL Certs for inphoproject.org
+# SSL redirect for inphoproject.org -> www.inphoproject.org
 server {
     listen 443 ssl;
     server_name inphoproject.org;
 
     ssl_certificate "/etc/letsencrypt/live/inphoproject.org/fullchain.pem";
     ssl_certificate_key "/etc/letsencrypt/live/inphoproject.org/privkey.pem";
-    
-    include /etc/nginx/includes/inphosite-all;
+
+    return 301 https://www.inphoproject.org$request_uri;
 }
 
 # SSL Certs for www.inphoproject.org
