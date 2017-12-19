@@ -19,13 +19,13 @@ certbot-auto certonly --standalone -d www.inphoproject.org --debug
 
 The e-mail is aws@inphoproject.org.
 
-# Installation of keys
+# Installation of keys (generic)
+
 ```
 sudo cp /etc/nginx/sites-available/inphosite.conf /tmp/inphosite.conf.bak
 ```
 
 Edit `/etc/nginx/sites-available/inphosite.conf`:
-
 ```
 server {
     listen 443 ssl;
@@ -43,6 +43,7 @@ server {
 
 ```
 
+
 ## Protecting against Weak DH
 [Weak DH](https://weakdh.org/) is an issue with SSL encryption that can easily be avoided. The default `nginx` SSL configuration strongly recommends the following solution:
 
@@ -56,7 +57,86 @@ Add to the ssl params in `inphosite.conf`:
 ssl_dhparam "/etc/pki/nginx/dhparams.pem";
 ```
 
+
+# Installation of keys (specific)
+
+```
+sudo cp /etc/nginx/sites-available/inphosite.conf /tmp/inphosite.conf.bak
+```
+
+Edit `/etc/nginx/sites-available/inphosite.conf`:
+```
+# sep-topics and fallback
+upstream topics {
+    server 18.217.162.96:8000;
+    server unix:/var/inpho/topics.sock backup;
+}
+
+# HTTP -> HTTPS redirect
+server {
+    listen 80;
+    server_name inphoproject.org www.inphoproject.org;
+
+    return 301 https://$host$request_uri;
+}
+
+# SSL Certs for inphoproject.org
+server {
+    listen 443 ssl;
+    server_name inphoproject.org;
+
+    ssl_certificate "/etc/letsencrypt/live/inphoproject.org/fullchain.pem";
+    ssl_certificate_key "/etc/letsencrypt/live/inphoproject.org/privkey.pem";
+    
+    include /etc/nginx/includes/inphosite-all;
+}
+
+# SSL Certs for www.inphoproject.org
+server {
+    listen 443 ssl;
+    server_name www.inphoproject.org;
+    
+    ssl_certificate "/etc/letsencrypt/live/www.inphoproject.org/fullchain.pem";
+    ssl_certificate_key "/etc/letsencrypt/live/www.inphoproject.org/privkey.pem";
+
+    include /etc/nginx/includes/inphosite-all;
+}
+```
+
+Create an `includes` directory:
+```
+sudo mkdir -p /etc/nginx/includes
+```
+
+Add a shared config for ssl settings and location info (`/etc/nginx/includes/inphosite-all):
+```
+ssl_dhparam "/etc/pki/nginx/dhparams.pem";
+
+ssl_session_cache shared:SSL:1m;
+ssl_session_timeout  10m;
+ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+ssl_ciphers HIGH:SEED:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!RSAPSK:!aDH:!aECDH:!EDH-DSS-DES-CBC3-SHA:!KRB5-DES-CBC3-SHA:!SRP;
+ssl_prefer_server_ciphers on;
+
+location = /favicon.ico { access_log off; log_not_found off; }
+
+location /topics/sep/ {
+    access_log off; 
+    log_not_found off;
+    include proxy_params;
+    proxy_pass http://topics/;
+}
+
+location / {
+    include proxy_params;
+    proxy_pass http://unix:/var/inpho/inphosite.sock;
+}
+```
+
+
 ## See Also
 https://coderwall.com/p/e7gzbq/https-with-certbot-for-nginx-on-amazon-linux
+
+
 
 # Configure auto-renewal
