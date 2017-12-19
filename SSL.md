@@ -22,4 +22,6 @@ The e-mail is the AWS e-mail.
 `/etc/letsencrypt/live/inphoproject.org/fullchain.pem`
 `/etc/letsencrypt/live/inphoproject.org/privkey.pem`
 
+Decent starting point: https://coderwall.com/p/e7gzbq/https-with-certbot-for-nginx-on-amazon-linux
+
 # Configure auto-renewal
