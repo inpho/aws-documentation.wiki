@@ -43,7 +43,7 @@ server {
 ```
 
 ## Protecting against Weak DH
-The [Weak DH](https://weakdh.org/) is an issue with SSL encryption that can easily be avoided.
+[Weak DH](https://weakdh.org/) is an issue with SSL encryption that can easily be avoided. The default `nginx` SSL configuration strongly recommends the following solution:
 
 ```
 sudo mkdir -p /etc/pki/nginx
