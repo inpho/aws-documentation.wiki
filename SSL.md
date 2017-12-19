@@ -42,6 +42,19 @@ server {
 
 ```
 
+## Protecting against Weak DH
+The [Weak DH](https://weakdh.org/) is an issue with SSL encryption that can easily be avoided.
+
+```
+sudo mkdir -p /etc/pki/nginx
+sudo openssl dhparam -out /etc/pki/nginx/dhparams.pem 2048
+```
+
+Add to the ssl params in `inphosite.conf`:
+```
+ssl_dhparam "/etc/pki/nginx/dhparams.pem";
+```
+
 ## See Also
 https://coderwall.com/p/e7gzbq/https-with-certbot-for-nginx-on-amazon-linux
 
