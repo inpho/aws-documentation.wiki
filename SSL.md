@@ -16,12 +16,33 @@ Follow [these instructions](https://certbot.eff.org/docs/install.html#certbot-au
 certbot-auto certonly --standalone -d example.com --debug
 ```
 
-The e-mail is the AWS e-mail.
+The e-mail is aws@inphoproject.org.
 
 # Installation of keys
-`/etc/letsencrypt/live/inphoproject.org/fullchain.pem`
-`/etc/letsencrypt/live/inphoproject.org/privkey.pem`
+```
+sudo cp /etc/nginx/sites-available/inphosite.conf /tmp/inphosite.conf.bak
+```
 
-Decent starting point: https://coderwall.com/p/e7gzbq/https-with-certbot-for-nginx-on-amazon-linux
+Edit `/etc/nginx/sites-available/inphosite.conf`:
+
+```
+server {
+    listen 443 ssl;
+
+    # ...
+
+    ssl_certificate "/etc/letsencrypt/live/example.com/fullchain.pem";
+    ssl_certificate_key "/etc/letsencrypt/live/example.com/privkey.pem";
+
+    ssl_session_cache shared:SSL:1m;
+    ssl_session_timeout  10m;
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+    ssl_ciphers HIGH:SEED:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!RSAPSK:!aDH:!aECDH:!EDH-DSS-DES-CBC3-SHA:!KRB5-DES-CBC3-SHA:!SRP;
+    ssl_prefer_server_ciphers on;
+
+```
+
+## See Also
+https://coderwall.com/p/e7gzbq/https-with-certbot-for-nginx-on-amazon-linux
 
 # Configure auto-renewal
