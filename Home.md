@@ -1,4 +1,4 @@
-Welcome to the aws-documentation wiki!
+This wiki documents the AWS deployment of the InPhO Project.
 
 # Architecture
 ![AWS Architecture Diagram](https://github.com/inpho/aws-documentation/raw/master/img/inpho-cloud-draft5.png)
