@@ -1,5 +1,8 @@
 Welcome to the aws-documentation wiki!
 
+# Architecture
+![AWS Architecture Diagram](https://github.com/inpho/aws-documentation/raw/master/img/inpho-cloud-draft5.png)
+
 # File systems
 
 ## swap
