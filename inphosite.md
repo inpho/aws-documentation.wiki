@@ -1,4 +1,8 @@
 # Installation
+*Additional `yum` packages:* `tmux nginx redhat-lsb-core`
+
+*Additional `conda` packages (for user `inphosite`):* `gunicorn mysql-python docutils sphinx nltk`
+
 ```
 sudo mkdir /var/inpho
 sudo chown inphosite:inpho /var/inpho
