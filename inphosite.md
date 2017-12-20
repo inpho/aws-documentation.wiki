@@ -38,7 +38,7 @@ The web server for inphosite is **gunicorn + nginx**.
 
 See also: [Apache vs. nginx: Practical Considerations (Digital Ocean)](https://www.digitalocean.com/community/tutorials/apache-vs-nginx-practical-considerations)
 
-#### Gunicorn
+### Gunicorn
 Sample configuration:
 ```
 sudo yum install nginx
@@ -51,7 +51,7 @@ Test server:
 gunicorn --paste production.ini -b :5000 --chdir /var/inpho/inphosite
 ```
 
-##### Service deployment
+### Service deployment
 If the server is successfully started and you can test using port 5000, then we can deploy a service.
 
 First, create `/etc/init.d/inphosite`:
@@ -130,7 +130,7 @@ Stop with `sudo service inphosite stop`
 
 It may be possible to enable these services without sudo privileges, but I haven't looked into that yet for `init.d` system configs. *TODO:* Enable service permissions for all users in `inphosite` group.
 
-#### nginx
+### nginx
 These commands will be run as the `root` account.
 
 ```
@@ -143,11 +143,11 @@ sudo ln -s /etc/nginx/sites-available/inphosite.conf /etc/nginx/sites-enabled/in
 Edit the `/etc/nginx/nginx.conf` to add `sites-enabled` directory:
 
 ```
-...
+# ...
 
 http {
 
-    ...
+    # ...
 
     # Load modular configuration files from the /etc/nginx/conf.d directory.
     # See http://nginx.org/en/docs/ngx_core_module.html#include
@@ -155,7 +155,7 @@ http {
     include /etc/nginx/conf.d/*.conf;
     include /etc/nginx/sites-enabled/*.conf;
 
-    ...
+    # ...
 
 }
 ```
@@ -185,9 +185,11 @@ chkconfig nginx on
 chkconfig --add inphosite
 chkconfig inphosite on
 ````
+### HTTPS
+See [SSL for inphosite](https://github.com/inpho/aws-documentation/wiki/SSL-for-inphosite).
 
 
-### DLV Prolog
+## DLV Prolog
 
 First download DLV, which is free for academic and non-commercial educational use: http://www.dlvsystem.com/dlv/
 
@@ -207,7 +209,7 @@ git clone https://github.com/inpho/answer-set.git
 mkdir -p /var/inpho/backup/asp/
 ```
 
-#### Cronjob
+### Cronjob
 
 Edit `/var/inpho/bin/aspcron.sh`:
 ```bash
