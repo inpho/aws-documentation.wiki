@@ -4,6 +4,7 @@
   - [SSL for inphosite](https://github.com/inpho/aws-documentation/wiki/SSL-for-inphosite)
   - [Topic Bars for inphosite](https://github.com/inpho/aws-documentation/wiki/Topic-Bars-for-inphosite)
   - [SEP Mirror](https://github.com/inpho/aws-documentation/wiki/SEP-Mirror)
+  - [SEP Archives](https://github.com/inpho/aws-documentation/wiki/SEP-Archives)
 * **mining**
   - [Data Mining](https://github.com/inpho/aws-documentation/wiki/Data-Mining)
 * **sep-topics**
