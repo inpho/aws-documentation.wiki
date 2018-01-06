@@ -2,7 +2,7 @@
 
 Once the SEP Mirror has finished running, topic models for each archive can be trained through use of the [`sep-corpus-builder`](https://github.com/inpho/sep-corpus-builder/).
 
-```
+```bash
 #!/bin/bash
 SEASONYEAR=$1
 SEASON=${SEASONYEAR::-4}
