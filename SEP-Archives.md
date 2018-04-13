@@ -44,7 +44,11 @@ YEAR=${SEASONYEAR#$SEASON}
 case $SEASON in
   'win') SEASONDESC='Winter';;
   'spr') SEASONDESC='Spring';;
-  'sum') SEASONDESC='Summer';;
+  'sum') SEASONDESC='Summer';;~inphosite/sep-corpus-builder
+python corpusbuilder.py
+python build.py spr2018
+
+cd /tmp
   'fall') SEASONDESC='Fall';;
 esac
 
@@ -53,7 +57,7 @@ INI="sep.$SEASONYEAR.ini"
 
 cd ~inphosite/sep-corpus-builder
 python corpusbuilder.py
-python build.py spr2018
+python build.py $SEASONYEAR
 
 cd /tmp
 
