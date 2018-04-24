@@ -69,9 +69,74 @@ pip install gunicorn gevent czipfile
 
 ## Configure topics service
 ```
+### BEGIN INIT INFO
+# Provides:          topics
+# Required-Stop:
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: The main topic explorer process
+# Description:       The gunicorn process that receives HTTP requests
+#                    from nginx
+#
+### END INIT INFO
+#
+# Author:       Jaimie Murdock <jammurdo@indiana.edu>
+#
+APPNAME=topics
+USER=topics
+PATH=/bin:/usr/bin:/sbin:/usr/sbin:/home/topics/miniconda2/bin
+CHROOT=/var/topics
+DAEMON=gunicorn
+BIND=unix:/var/topics/topics.sock
+PIDFILE=/var/run/topics.pid
+LOGFILE=/var/log/topics/topics.log
+ERRORLOGFILE=/var/log/topics/topics.err
+WORKERS=2
+
+
+. /lib/lsb/init-functions
+
+
+if [ -e "/etc/default/$APPNAME" ]
+then
+    . /etc/default/$APPNAME
+fi
+
+case "$1" in
+  start)
+        #log_daemon_msg "Starting deferred execution scheduler" "$APPNAME"
+        cd $CHROOT
+        $DAEMON --daemon --timeout 120 --bind=$BIND --pid=$PIDFILE --workers=$WORKERS --user=$USER --log-file=$LOGFILE --chdir $CHROOT -k gevent topics:application
+        #log_end_msg $?
+    ;;
+  stop)
+        #log_daemon_msg "Stopping deferred execution scheduler" "APPNAME"
+        killproc -p $PIDFILE $DAEMON
+        #log_end_msg $?
+    ;;
+  force-reload|restart)
+    $0 stop
+    $0 start
+    ;;
+  status)
+    #status_of_proc -p $PIDFILE $DAEMON && exit 0 || exit $?
+    killall -0 $DAEMON && echo "Running $APPNAME" && exit 0 || exit $?
+    ;;
+  *)
+    echo "Usage: /etc/init.d/$APPNAME {start|stop|restart|force-reload|status}"
+    exit 1
+    ;;
+esac
+
+exit 0
 
 ```
 
 ```
 sudo mkdir /var/log/topics
 sudo chown topics:root /var/log/topics
+```
+
+Run `sudo service topics start`.
+
+# Configure nginx
