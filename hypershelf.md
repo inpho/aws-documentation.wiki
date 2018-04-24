@@ -140,3 +140,4 @@ sudo chown topics:root /var/log/topics
 Run `sudo service topics start`.
 
 # Configure nginx
+Add `topics.conf`:
