@@ -1,5 +1,7 @@
 Data mining currently runs on a separate `ec2` instance, accessible only from the inside.
 
+The server is launched and shutdown via a cronjob on the `master` node.
+
 # Configuring server
 
 ```
@@ -65,3 +67,25 @@ nice python $MINING_PATH --load --thinker
 
 ## Test
 `/usr/bin/time -v bash mining.sh 1> mining.log 2> mining.err`
+
+
+# Cronjob for Master node
+```
+#!/bin/bash
+INSTANCE_ID=i-0123456789abcdef
+IP=`aws ec2 describe-instances --instance-ids $INSTANCE_ID | jq -r .Reservations[].Instances[].PrivateIpAddress`
+STATE=`aws ec2 describe-instances --instance-id $INSTANCE_ID | jq .Reservations[].Instances[].State.Code`
+
+if [[ $STATE != 16 ]]; then
+  echo "starting $INSTANCE_ID"
+  aws ec2 start-instances --instance-ids $INSTANCE_ID
+  echo "waiting for $INSTANCE_ID"
+  aws ec2 wait instance-running --instance-ids $INSTANCE_ID && echo "$INSTANCE_ID running!"
+else
+  echo "already started $INSTANCE_ID - CHECK IF UNEXPECTED!"
+fi
+#ssh -i ~/.ssh/inphoprojectaws.pem inphosite@$IP "echo 'here we are!'"
+echo "begining data mining"
+ssh inphosite@$IP "/var/inpho/bin/mining.sh" 1>/var/inpho/log/mining.log 2>/var/inpho/log/mining.err
+aws ec2 stop-instances --instance-ids $INSTANCE_ID
+```
