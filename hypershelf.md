@@ -67,3 +67,11 @@ As `topics`:
 pip install gunicorn gevent czipfile
 ```
 
+## Configure topics service
+```
+
+```
+
+```
+sudo mkdir /var/log/topics
+sudo chown topics:root /var/log/topics
