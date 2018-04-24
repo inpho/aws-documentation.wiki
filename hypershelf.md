@@ -15,6 +15,10 @@ mkdir -p /var/topics
 chown topics:inpho /var/topics
 chmod 775 /var/topics
 
+mkdir /var/sep
+chown sep:inpho /var/sep
+echo "fs-2c877655.efs.us-east-2.amazonaws.com:/    /var/sep    nfs4 nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 0 0" >> /etc/fstab
+
 fallocate -l 2G /swapfile
 chmod 600 /swapfile
 mkswap /swapfile
