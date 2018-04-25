@@ -9,3 +9,5 @@
   - [Data Mining](https://github.com/inpho/aws-documentation/wiki/Data-Mining)
 * **sep-topics**
   - [Topic Bars for inphosite](https://github.com/inpho/aws-documentation/wiki/Topic-Bars-for-inphosite)
+* **hypershelf**
+  - [hypershelf](https://github.com/inpho/aws-documentation/wiki/hypershelf)
