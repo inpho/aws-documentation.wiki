@@ -145,3 +145,15 @@ Run `sudo service topics start`.
 
 # Configure nginx
 Add `topics.conf`:
+
+
+# Add Startup Services
+The equivalent of `update-rc.d` on Amazon Linux is `chkconfig`.
+
+```
+chkconfig --add nginx
+chkconfig nginx on
+
+chkconfig --add topics
+chkconfig topics on
+```
