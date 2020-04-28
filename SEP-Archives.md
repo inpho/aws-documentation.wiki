@@ -59,7 +59,8 @@ cd /tmp
 
 topicexplorer init --name $DESC ~inphosite/sep-corpus-builder/data_$SEASONYEAR $INI -q
 topicexplorer prep $INI --high-percent 45 --low-percent 5 --lang en --min-word-len 3 -q
-topicexplorer train $INI -k 20 40 60 80 100 120 --iter 500 -p 24
+# do next two steps locally with downloaded zip file
+topicexplorer train $INI -k 20 40 60 80 100 120 --iter 500 -p 24 
 topicexplorer export -o /tmp/sep.$SEASONYEAR.tez $INI
 aws s3 cp /tmp/sep.$SEASONYEAR.tez s3://hypershelf/sep.$SEASONYEAR.tez --acl bucket-owner-full-control
 ```
